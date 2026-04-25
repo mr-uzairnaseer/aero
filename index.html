@@ -25,15 +25,13 @@
         </div>
       </div>
       <ul class="nav__links" id="nav-links">
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#about">ABOUT</a></li>
-        <li><a href="#tour">TOUR</a></li>
-        <li><a href="#package">PACKAGE</a></li>
-        <li><a href="#contact">CONTACT</a></li>
-        <li><a href="#">BOOK TRIP</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="tour.html">TOUR</a></li>
+        <li><a href="package.html">PACKAGE</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
       </ul>
       <div class="nav__btns">
-        <button class="btn">BOOK TRIP</button>
+        <button class="btn btn-book">BOOK TRIP</button>
       </div>
     </nav>
 
@@ -43,7 +41,7 @@
           <p>ELEVATE YOUR TRAVEL JOURNEY</p>
           <h1>Experience The Magic Of Flight!</h1>
           <div class="header__btns">
-            <button class="btn">Book A Trip Now</button>
+            <button class="btn btn-book">Book A Trip Now</button>
             <a href="#">
               <span><i class="ri-play-circle-fill"></i></span>
             </a>
@@ -182,7 +180,7 @@
           enriching.
         </p>
         <div class="showcase__btn">
-          <button class="btn">
+          <button class="btn btn-book">
             Book A Flight Now
             <span><i class="ri-arrow-right-line"></i></span>
           </button>
@@ -387,10 +385,10 @@
         <div class="footer__col">
           <h4>Quick Links</h4>
           <ul class="footer__links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Flights</a></li>
-            <li><a href="#">Hotels</a></li>
-            <li><a href="#">Cruise</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tour.html">Flights</a></li>
+            <li><a href="package.html">Hotels</a></li>
+            <li><a href="package.html">Cruise</a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -425,6 +423,30 @@
         Copyright © 2024 Aero. All rights reserved.
       </div>
     </footer>
+
+    <div id="booking-modal" class="modal">
+      <div class="modal__content">
+        <span class="modal__close">&times;</span>
+        <h2>Book Your Trip</h2>
+        <form class="modal__form" id="booking-form">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <select required>
+            <option value="" disabled selected>Select Destination</option>
+            <option value="nyc">New York City, USA</option>
+            <option value="paris">Paris, France</option>
+            <option value="bali">Bali, Indonesia</option>
+          </select>
+          <input type="date" required />
+          <button type="submit" class="btn">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="success-toast" class="success-toast">
+      <i class="ri-checkbox-circle-fill"></i>
+      <span id="toast-msg">Booking Successful!</span>
+    </div>
 
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

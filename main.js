@@ -74,3 +74,56 @@ const swiper = new Swiper(".swiper", {
   spaceBetween: 20,
   loop: true,
 });
+
+// Modal Logic
+const modal = document.getElementById("booking-modal");
+const bookBtns = document.querySelectorAll(".btn-book");
+const closeBtn = document.querySelector(".modal__close");
+const bookingForm = document.getElementById("booking-form");
+const contactForm = document.querySelector(".footer__col form");
+const toast = document.getElementById("success-toast");
+const toastMsg = document.getElementById("toast-msg");
+
+function showToast(message) {
+  if (!toast) return;
+  toastMsg.innerText = message;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+bookBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    modal.classList.add("show");
+  });
+});
+
+if (closeBtn) {
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+}
+
+window.addEventListener("click", (e) => {
+  if (e.target === modal) {
+    modal.classList.remove("show");
+  }
+});
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    modal.classList.remove("show");
+    showToast("Booking Successful! Our team will contact you soon.");
+    bookingForm.reset();
+  });
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    showToast("Subscription Successful! Thank you for joining us.");
+    contactForm.reset();
+  });
+}
